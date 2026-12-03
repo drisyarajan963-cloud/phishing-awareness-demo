@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>This Was a Demo | Phishing Awareness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--lav:#C4A1FF;--pur:#7C3AED;--line:#2E2257;--green:#35D07F;--red:#F2464C;--nav:54px;
+--hd:"Syne","Arial Black",system-ui,sans-serif;--bd:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:#000}
+body{background:#000;color:#fff;font-family:var(--bd);line-height:1.5;font-size:15px;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body.locked{overflow:hidden}
+main{max-width:440px;margin:0 auto;padding:0 20px 36px}
+h1,h2,h3{font-family:var(--hd);line-height:1.1;font-weight:700}
+h2{font-size:clamp(1.9rem,9.5vw,2.5rem)}
+em{font-style:italic;font-weight:800;background:linear-gradient(90deg,#C4A1FF,#8B5CF6,#E9D8FF,#C4A1FF);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite;padding-right:.08em}
+@keyframes sheen{to{background-position:250% 0}}
+section{padding:42px 0 10px;scroll-margin-top:var(--nav)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--pur),transparent);margin:30px 0 0}
+.sub{color:#cfc6e6;font-size:.92rem;margin:8px 0 18px}
+svg.sh{display:block;animation:float 6s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-9px) rotate(3deg)}}
+:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+
+#alert{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(circle at 50% 35%,#b3121d 0%,#4a0509 55%,#0a0001 100%)}
+#alert .ic{font-size:4rem;animation:shake .6s ease-in-out 2}
+#alert h1{font-size:clamp(2rem,10.5vw,3rem);font-weight:800;margin:12px 0}
+#alert p{max-width:300px;opacity:.92}
+#alert button{margin-top:26px;border:0;border-radius:999px;padding:15px 32px;font:800 1rem var(--bd);color:#000;background:#fff;cursor:pointer}
+#alert.hide{display:none}
+#claim{position:fixed;inset:0;z-index:65;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(circle at 50% 30%,#4C1D95 0%,#12062b 55%,#000 100%)}
+#claim.hide{display:none}
+#claim .gift{font-size:3.6rem;animation:float 3s ease-in-out infinite alternate}
+#claim h1{font-size:clamp(2rem,10vw,2.8rem);font-weight:800;margin:10px 0 8px;background:linear-gradient(90deg,#FDE68A,#F59E0B,#FDE68A);-webkit-background-clip:text;background-clip:text;color:transparent}
+#claim p{color:#E9D8FF;max-width:280px}
+.tm{position:relative;width:128px;height:128px;margin:26px 0 24px}
+.tm svg{width:128px;height:128px;transform:rotate(-90deg)}
+.tm circle{fill:none;stroke-width:8}
+.tm .bg{stroke:#2E2257}
+.tm .fg{stroke:var(--lav);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.tm b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hd);font-size:3rem}
+.tm.end .fg{stroke:var(--red)}.tm.end b{color:var(--red)}
+#cbtn{border:0;border-radius:999px;padding:16px 44px;font:800 1.05rem var(--bd);letter-spacing:.08em;color:#000;background:linear-gradient(90deg,#F59E0B,#FDE68A);cursor:pointer;animation:pulse 2s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-7deg)}}
+
+nav{position:sticky;top:0;z-index:20;height:var(--nav);background:rgba(0,0,0,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav div{max-width:440px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:.8rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#0b0718}
+
+.hero{text-align:center;padding-top:34px}
+.hero h2{font-size:clamp(2.6rem,14vw,3.6rem);margin-top:6px}
+.pill{display:inline-block;margin-top:22px;border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-size:.72rem;font-weight:800;letter-spacing:.04em;background:linear-gradient(90deg,#000 55%,#4C1D95 85%,#B794F6)}
+.flagwrap{display:grid;gap:14px;margin-top:16px}
+.flagwrap h3{font-size:clamp(1.7rem,8.5vw,2.2rem);text-align:left}
+.flagwrap h3 i{font-style:italic;color:#c21b1b;font-weight:800}
+.fl{text-align:left;border:1px solid var(--line);border-radius:22px;padding:12px 18px;background:linear-gradient(90deg,#000 50%,#3B1385 85%,#9d6df0);opacity:0;transform:translateX(-18px);transition:.6s}
+.fl b{display:block;font-size:.92rem}.fl span{font-size:.82rem;color:#ddd}
+.in .fl{opacity:1;transform:none}.in .fl:nth-child(3){transition-delay:.15s}.in .fl:nth-child(4){transition-delay:.3s}
+
+.acc{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.ac{position:relative;text-align:left;width:100%;color:#fff;font-family:var(--bd);border:1px solid var(--line);border-radius:18px;background:#07040f;padding:14px 46px 14px 16px;cursor:pointer;transition:transform .45s,box-shadow .45s,background .45s,border-color .45s}
+.ac b{display:block;font-family:var(--hd);font-size:1rem}
+.ac .pl{position:absolute;right:14px;top:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1c1238;color:var(--lav);font-style:normal;font-weight:800;transition:transform .45s,background .45s}
+.dw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.dw>span{overflow:hidden;min-height:0;display:block;font-size:.86rem;color:#f1eaff}
+.dw>span>span{display:block;padding-top:8px}
+.ac.on{background:linear-gradient(115deg,#B794F6 0%,#5B21B6 45%,#0f0620 100%);border-color:#a47bf5;transform:scale(1.025);box-shadow:0 10px 34px rgba(124,58,237,.45)}
+.ac.on .dw{grid-template-rows:1fr}
+.ac.on .pl{transform:rotate(45deg);background:#fff;color:#4C1D95}
+.ac .gem{position:absolute;right:-6px;top:-14px;width:34px;height:34px;opacity:0;transform:scale(.4) rotate(-30deg);transition:.45s}
+.ac.on .gem{opacity:1;transform:none}
+
+.spwrap{height:calc(360px + 55vh);margin-top:14px}
+.spin{position:sticky;top:calc(var(--nav) + 14px);display:flex;flex-direction:column;gap:12px}
+.sp{border:1px solid var(--line);border-radius:18px;padding:13px 18px;background:#05030b;color:#8f86ab;opacity:0;transform:translateY(12px);transition:opacity .22s,transform .22s,background .22s,color .22s,border-color .22s}
+.spwrap[data-dir=up] .sp{transform:translateY(-12px)}
+.sp b{display:block;font-family:var(--hd);font-size:1.02rem}.sp span{font-size:.8rem}
+.sp.show{opacity:1;transform:none;color:#d9d2ee}
+.sp.hl{background:linear-gradient(100deg,#B794F6 0%,#5B21B6 50%,#0f0620 100%);color:#fff;border-color:#a47bf5;box-shadow:0 8px 28px rgba(124,58,237,.4)}
+
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.dd button{font:inherit;color:#fff;text-align:left;border-radius:18px;padding:16px 14px;background:#05030b;border:1.5px solid;cursor:pointer;opacity:.6;transition:.7s ease}
+.dd .do{border-color:#1d6b43}.dd .dont{border-color:#7d2226}
+.dd h3{font-size:1rem;margin-bottom:8px}
+.dd ul{list-style:none;padding:0;font-size:.82rem;display:grid;gap:5px}
+.dd .do.hl{opacity:1;background:linear-gradient(150deg,#14663f,#04150c 80%);border-color:var(--green);animation:gl 3s ease-in-out infinite;--c:53,208,127}
+.dd .dont.hl{opacity:1;background:linear-gradient(150deg,#8a1b21,#190507 80%);border-color:var(--red);animation:gl 3s ease-in-out infinite;--c:242,70,76}
+@keyframes gl{0%,100%{box-shadow:0 0 10px rgba(var(--c),.18)}50%{box-shadow:0 0 28px rgba(var(--c),.5)}}
+.qr{margin-top:16px;border:1px solid var(--line);border-radius:22px;padding:16px 18px;background:linear-gradient(100deg,#B794F6 0%,#4C1D95 45%,#07040f 90%)}
+.qr h3{font-size:1rem;margin-bottom:6px}.qr p{font-size:.84rem;margin:3px 0}
+.cl{margin-top:42px}
+.sb{display:flex;align-items:center;gap:10px;margin-top:16px;border:1px solid var(--lav);border-radius:999px;padding:12px 16px;background:#0b0718;cursor:pointer;min-height:48px}
+.sb .t{font-size:.95rem}.caret{width:2px;height:1.1em;background:var(--lav);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.res{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}
+.res li{display:flex;gap:12px;font-size:.88rem;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#07040f;opacity:0;transform:translateY(14px);transition:.5s}
+.res li.v{opacity:1;transform:none}.res li b{color:var(--lav);font-family:var(--hd)}
+
+.help{margin-top:16px;text-align:center;border:1px solid var(--line);border-radius:22px;padding:18px 14px;background:linear-gradient(100deg,#B794F6 0%,#4C1D95 45%,#07040f 90%);font-size:.78rem;letter-spacing:.03em}
+.help .n{font-family:var(--hd);font-size:2.6rem;font-weight:800;line-height:1.1;color:#E9D8FF;margin:2px 0}
+.help a{color:#E9D8FF}
+
+.qh{display:flex;justify-content:space-between;align-items:flex-start}
+.qz{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#07040f}
+.qz p{font-weight:800;font-size:.88rem;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;font:600 .84rem var(--bd);color:#fff;background:#0f0a1f;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:.3s}
+.opt.right{background:#0f3a24;border-color:var(--green)}.opt.wrong{background:#3d1115;border-color:var(--red)}
+.fb{font-size:.8rem;color:#cfc6e6;min-height:1.2em}
+#score{text-align:center;font-weight:800;margin-top:12px}
+
+.thanks{text-align:center;padding-top:46px}
+.thanks h2{margin:8px 0 14px}.thanks h2 span{color:var(--lav)}
+.thanks>p{font-size:.84rem;max-width:300px;margin:0 auto}
+.pg{margin:20px auto 0;text-align:left;border:1px solid #3a3a52;border-radius:22px;padding:16px 18px 30px;font-size:.84rem;max-width:330px;display:grid;gap:5px}
+#pbtn{position:relative;margin-top:-20px;border:1px solid var(--line);border-radius:999px;padding:13px 26px;font:800 .72rem var(--bd);letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,#000 45%,#6D28D9 80%,#C4A1FF);cursor:pointer;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 22px rgba(167,123,245,.7)}}
+#badge{display:none;margin-top:18px;font-weight:800;padding:14px;border-radius:18px;background:linear-gradient(100deg,#6D28D9,#C4A1FF);color:#000;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+footer{text-align:center;color:#8f86ab;font-size:.76rem;margin-top:26px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+.spwrap{height:auto}.spin{position:static;height:auto}.sp,.fl,.res li{opacity:1;transform:none}.sp{color:#d9d2ee}}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7F0"/><stop offset=".5" stop-color="#A78BFA"/><stop offset="1" stop-color="#9D2BF0"/></linearGradient>
+<radialGradient id="g2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C9F6FA"/><stop offset=".5" stop-color="#8DB4F5"/><stop offset="1" stop-color="#8B2BE8"/></radialGradient>
+<symbol id="star" viewBox="0 0 100 100"><g fill="url(#g1)"><rect x="43" y="6" width="14" height="88" rx="7"/><rect x="43" y="6" width="14" height="88" rx="7" transform="rotate(60 50 50)"/><rect x="43" y="6" width="14" height="88" rx="7" transform="rotate(120 50 50)"/></g></symbol>
+<symbol id="blobs" viewBox="0 0 120 100"><g fill="url(#g2)"><ellipse cx="32" cy="34" rx="26" ry="30"/><circle cx="58" cy="66" r="22"/><ellipse cx="84" cy="82" rx="18" ry="14"/></g></symbol>
+<symbol id="rib" viewBox="0 0 130 60"><path d="M8 40 Q28 4 48 30 T90 26 T124 14" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round"/></symbol>
+<symbol id="ring" viewBox="0 0 100 100"><path id="ringp" d="" fill="none" stroke="url(#g1)" stroke-width="11" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div id="claim" role="dialog" aria-modal="true" aria-labelledby="ct">
+  <div class="gift" aria-hidden="true">🎁</div>
+  <h1 id="ct">Congratulations! You won</h1>
+  <p>Claim your gift within 10 sec</p>
+  <div class="tm" id="tm" aria-live="off"><svg viewBox="0 0 128 128" aria-hidden="true"><circle class="bg" cx="64" cy="64" r="54"/><circle class="fg" id="tr" cx="64" cy="64" r="54"/></svg><b id="tn">10</b></div>
+  <button id="cbtn">CLAIM IT</button>
+</div>
+
+<div id="alert" class="hide" role="dialog" aria-modal="true" aria-labelledby="at">
+  <div class="ic" aria-hidden="true">⚠️</div>
+  <h1 id="at">YOU ARE BEING PHISHED</h1>
+  <p>You scanned an unknown QR code to claim a prize. Real scammers use this exact trick.</p>
+  <button id="close">Got it, show me why</button>
+</div>
+
+<nav aria-label="Sections"><div>
+  <a href="#s1">You got phished</a><a href="#s2">Phishing 101</a><a href="#s3">Stay safe</a><a href="#s4">If it happens</a><a href="#s5">Quiz &amp; pledge</a>
+</div></nav>
+
+<main>
+<section id="s1" class="hero">
+  <svg class="sh" width="190" height="120" viewBox="0 0 230 120" style="margin:0 auto" aria-hidden="true"><use href="#blobs" x="0" y="8" width="130" height="110"/><use href="#star" x="120" y="0" width="108" height="108"/></svg>
+  <h2>This was a<br><em>demo</em></h2>
+  <span class="pill">NO DATA COLLECTED, YOU’RE SAFE</span>
+  <div class="rule"></div>
+  <div class="flagwrap" id="flags">
+    <h3><i>Red</i> flags you<br>just missed:</h3>
+    <div class="fl"><b>Unknown QR code</b><span>You scanned it without knowing where it leads.</span></div>
+    <div class="fl"><b>A prize you never entered for</b><span>Free iPhones and cars are bait. If it sounds too good, it is.</span></div>
+    <div class="fl"><b>No way to verify</b><span>No official source confirmed the “win”. Scammers hope you won’t check.</span></div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>What is <em>phishing</em></h2>
+  <p class="sub" style="color:#fff">Phishing is a trick where scammers pretend to be someone you trust to steal your money, passwords or personal details.</p>
+  <h3 style="font-size:1.05rem">Types of phishing</h3>
+  <div class="acc" id="types">
+    <button class="ac"><svg class="gem" viewBox="0 0 100 100"><use href="#star"/></svg><b>Email</b><i class="pl">+</i><span class="dw"><span><span>Fake mail posing as your bank or a company to steal your logins.</span></span></span></button>
+    <button class="ac"><svg class="gem" viewBox="0 0 100 100"><use href="#star"/></svg><b>SMS (smishing)</b><i class="pl">+</i><span class="dw"><span><span>Scam texts with links that push you to act or pay fast.</span></span></span></button>
+    <button class="ac"><svg class="gem" viewBox="0 0 100 100"><use href="#star"/></svg><b>Fake job offers</b><i class="pl">+</i><span class="dw"><span><span>Dream jobs that ask for a fee or your personal documents.</span></span></span></button>
+    <button class="ac"><svg class="gem" viewBox="0 0 100 100"><use href="#star"/></svg><b>Call phishing (vishing)</b><i class="pl">+</i><span class="dw"><span><span>Callers pretending to be officials to get your OTP or PIN.</span></span></span></button>
+    <button class="ac"><svg class="gem" viewBox="0 0 100 100"><use href="#star"/></svg><b>QR code (quishing)</b><i class="pl">+</i><span class="dw"><span><span>What you just experienced. A QR code hides the link, so you can’t judge it before scanning.</span></span></span></button>
+  </div>
+
+  <h2 style="margin-top:44px">How to <em>spot</em> it</h2>
+  <div class="spwrap" id="spw" data-dir="down"><div class="spin">
+    <div class="sp"><b>Pressure</b><span>“Claim in 5 minutes!”</span></div>
+    <div class="sp"><b>Too good to be true</b><span>Prizes, cashback, free gifts</span></div>
+    <div class="sp"><b>Strange links</b><span>Or a sender you don’t know</span></div>
+    <div class="sp"><b>Asks for OTP, PIN or password</b><span>Real companies never do.</span></div>
+    <div class="sp"><b>Spelling mistakes</b><span>And odd design</span></div>
+  </div></div>
+</section>
+
+<section id="s3">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <h2>Stay <em>safe</em></h2>
+    <svg class="sh" width="62" height="62" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+  </div>
+  <p class="sub">Tap a box to hold it.</p>
+  <div class="dd" id="dd">
+    <button class="do"><h3>DO</h3><ul><li>• Pause before you click</li><li>• Check the sender</li><li>• Use official apps and sites</li><li>• Turn on two-factor login</li></ul></button>
+    <button class="dont"><h3>DON’T</h3><ul><li>• Share OTP or PIN</li><li>• Trust urgent messages</li><li>• Reuse passwords</li><li>• Scan random QR codes</li></ul></button>
+  </div>
+  <div class="qr"><h3>QR code rules</h3>
+    <p>Only scan codes from sources you trust.</p><p>Read the link your phone shows before opening it.</p><p>Scanning to <b>pay</b> is fine. Scanning to <b>receive</b> money never is.</p></div>
+
+  <div class="cl" id="cl">
+    <h2>Check a <em>link</em> first</h2>
+    <div class="sb" id="sb" role="button" tabindex="0" aria-label="Replay search"><span aria-hidden="true">🔍</span><span class="t" id="typed"></span><span class="caret"></span></div>
+    <ul class="res" id="res">
+      <li><b>1.</b><span>Read the domain name carefully (amaz0n is not Amazon).</span></li>
+      <li><b>2.</b><span>Press and hold a link to preview it before opening.</span></li>
+      <li><b>3.</b><span>Paste it into a free scanner like VirusTotal.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="s4">
+  <h2>If it <em>already happened</em></h2>
+  <p class="sub" style="color:#fff">Act fast. Minutes matter.</p>
+  <div class="acc" id="steps">
+    <button class="ac"><svg class="gem" viewBox="0 0 100 100"><use href="#star"/></svg><b>Change your passwords</b><i class="pl">+</i><span class="dw"><span><span>Start with email and banking. Turn on two-factor login.</span></span></span></button>
+    <button class="ac"><svg class="gem" viewBox="0 0 100 100"><use href="#star"/></svg><b>Call your bank</b><i class="pl">+</i><span class="dw"><span><span>Block cards or UPI if you shared payment details.</span></span></span></button>
+    <button class="ac"><svg class="gem" viewBox="0 0 100 100"><use href="#star"/></svg><b>Watch your accounts</b><i class="pl">+</i><span class="dw"><span><span>Look for logins or payments you don’t recognise.</span></span></span></button>
+    <button class="ac"><svg class="gem" viewBox="0 0 100 100"><use href="#star"/></svg><b>Report it</b><i class="pl">+</i><span class="dw"><span><span>Reporting helps stop the scammer reaching others.</span></span></span></button>
+  </div>
+  <div class="help">CYBER CRIME HELPLINE (INDIA)<div class="n">1930</div>OR REPORT ONLINE AT <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">CYBERCRIME.GOV.IN</a></div>
+</section>
+
+<section id="s5">
+  <div class="qh"><h2>Quick quiz</h2>
+    <svg class="sh" width="70" height="70" viewBox="0 0 100 100" aria-hidden="true"><use href="#ring"/></svg></div>
+  <div id="quiz"></div>
+  <div id="score" aria-live="polite"></div>
+
+  <div class="thanks">
+    <svg class="sh" width="110" height="56" viewBox="0 0 130 60" style="margin:0 auto" aria-hidden="true"><use href="#rib"/></svg>
+    <h2><span>Thank you</span> for<br>stopping by 💙</h2>
+    <p>You now know more than most people about phishing. Share this knowledge with one family member today.</p>
+    <div class="pg"><div>✅ I will pause before I click or scan.</div><div>✅ I will never share my OTP or PIN.</div><div>✅ I will tell someone when I spot a scam.</div></div>
+    <button id="pbtn">I TAKE THE PLEDGE</button>
+    <div id="badge">🛡️ Phish-Proof Pledge taken. Stay alert, stay safe!</div>
+  </div>
+  <footer>Cyber Awareness Stall · Stay alert, stay safe</footer>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var d='';for(var a=0;a<=360;a+=5){var t=a*Math.PI/180,r=33+4*Math.sin(t*8);d+=(a?'L':'M')+(50+r*Math.cos(t)).toFixed(1)+' '+(50+r*Math.sin(t)).toFixed(1)}
+$('#ringp').setAttribute('d',d+'Z');
+
+$('#close').onclick=function(){$('#alert').classList.add('hide');document.body.classList.remove('locked');scrollTo(0,0);$('#flags').classList.add('in')};
+
+var left=10,tmEl=$('#tm'),tn=$('#tn'),tr=$('#tr');
+function paint(){tn.textContent=left;tr.style.strokeDashoffset=339.3*(1-left/10);tmEl.classList.toggle('end',left===0)}
+paint();
+var ci=setInterval(function(){if(left>0){left--;paint()}else{clearInterval(ci)}},1000);
+$('#cbtn').onclick=function(){clearInterval(ci);$('#claim').classList.add('hide');$('#alert').classList.remove('hide')};
+
+function whenVisible(el,on,off){new IntersectionObserver(function(e){if(e[0].isIntersecting){on()}else if(off){off()}},{threshold:.3}).observe(el)}
+
+function carousel(root,start){
+  var cards=$$('.ac',root),cur=-1,timer=0,hold=0;
+  function set(i){cur=i;cards.forEach(function(c,k){c.classList.toggle('on',k===i);c.setAttribute('aria-expanded',k===i)})}
+  function tick(){if(Date.now()<hold)return;set((cur+1)%cards.length)}
+  function run(){if(RM||timer)return;timer=setInterval(tick,3000)}
+  function stop(){clearInterval(timer);timer=0}
+  cards.forEach(function(c,k){c.onclick=function(){set(k);hold=Date.now()+9000}});
+  set(start);
+  whenVisible(root,run,stop);
+}
+carousel($('#types'),0);carousel($('#steps'),0);
+
+var spw=$('#spw'),sps=$$('.sp',spw),lastY=scrollY,NAV=54;
+function spot(){
+  var y=scrollY;if(y!==lastY){spw.dataset.dir=y>lastY?'down':'up';lastY=y}
+  var r=spw.getBoundingClientRect(),total=r.height-spw.firstElementChild.offsetHeight;
+  var p=Math.min(1,Math.max(0,(NAV+14-r.top)/total)),n=Math.min(sps.length,Math.floor(p*sps.length)+1);
+  sps.forEach(function(s,i){s.classList.toggle('show',i<n);s.classList.toggle('hl',i===n-1)});
+}
+if(RM){sps.forEach(function(s){s.classList.add('show')})}
+else{var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spot()})}},{passive:true});spot()}
+
+var dd=$('#dd'),bt=$$('button',dd),di=0,dhold=0,dt=0;
+function dset(i){di=i;bt.forEach(function(b,k){b.classList.toggle('hl',k===i)})}
+bt.forEach(function(b,k){b.onclick=function(){dset(k);dhold=Date.now()+10000}});
+dset(0);
+whenVisible(dd,function(){if(RM||dt)return;dt=setInterval(function(){if(Date.now()>dhold)dset(1-di)},3500)},function(){clearInterval(dt);dt=0});
+
+var typed=$('#typed'),lis=$$('#res li'),busy=false,TXT='check a link';
+function search(){
+  if(busy)return;busy=true;typed.textContent='';lis.forEach(function(l){l.classList.remove('v')});
+  if(RM){typed.textContent=TXT;lis.forEach(function(l){l.classList.add('v')});busy=false;return}
+  var i=0,iv=setInterval(function(){
+    typed.textContent=TXT.slice(0,++i);
+    if(i===TXT.length){clearInterval(iv);setTimeout(function(){lis.forEach(function(l,k){setTimeout(function(){l.classList.add('v');if(k===2)busy=false},k*500)})},450)}
+  },95);
+}
+var sbx=$('#sb');sbx.onclick=search;sbx.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();search()}};
+var seen=false;whenVisible($('#cl'),function(){if(!seen){seen=true;search()}});
+
+var Q=[
+{q:"A stranger’s poster says “Scan to claim your free phone”. What do you do?",o:["Scan it quickly before it expires","Ignore it and don’t scan","Scan it and enter my details"],a:1,f:"Unknown QR codes can lead anywhere. Skip it."},
+{q:"Which message is most likely a scam?",o:["A payment receipt for something you just bought","A notification inside your own bank app","“Your account will be blocked today! Click and share your OTP”"],a:2,f:"Urgency plus an OTP request is a classic phishing sign."},
+{q:"Someone calls from “the bank” and asks for your OTP to verify you. You…",o:["Share it, they sound official","Never share it and hang up","Share only half of it"],a:1,f:"No genuine bank or company ever needs your OTP."}];
+var sc=0,dn=0,box=$('#quiz');
+Q.forEach(function(it){
+  var w=document.createElement('div');w.className='qz';
+  var p=document.createElement('p');p.textContent=it.q;w.appendChild(p);
+  var fb=document.createElement('div');fb.className='fb';
+  var bs=[];
+  it.o.forEach(function(txt,i){
+    var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=txt;
+    b.onclick=function(){
+      bs.forEach(function(x){x.disabled=true});
+      if(i===it.a){b.classList.add('right');sc++;fb.textContent='Correct. '+it.f}
+      else{b.classList.add('wrong');bs[it.a].classList.add('right');fb.textContent='Not quite. '+it.f}
+      if(++dn===Q.length){$('#score').textContent='You scored '+sc+' / '+Q.length+(sc===Q.length?' 🎉 Phish-proof!':' · Read the tips again and try once more.')}
+    };
+    bs.push(b);w.appendChild(b);
+  });
+  w.appendChild(fb);box.appendChild(w);
+});
+
+$('#pbtn').onclick=function(){
+  this.style.display='none';$('#badge').style.display='block';
+  if(RM)return;
+  var c=['#C4A1FF','#7C3AED','#6EE7F0','#E9D8FF','#9D2BF0'];
+  for(var i=0;i<46;i++){
+    var s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=c[i%5];
+    s.style.animationDuration=(1.8+Math.random()*1.6)+'s';s.style.animationDelay=(Math.random()*.5)+'s';
+    document.body.appendChild(s);
+    (function(x){setTimeout(function(){x.remove()},4200)})(s);
+  }
+};
+})();
+</script>
+</body>
+</html>
